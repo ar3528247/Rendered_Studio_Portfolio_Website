@@ -69,17 +69,15 @@ export default function Home() {
       animationFrame = requestAnimationFrame(animateMetrics);
     };
 
-    let observer: IntersectionObserver;
-
-    observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          startMetricAnimation();
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.35 }
-    );
+    const observer = new IntersectionObserver(
+  ([entry]) => {
+    if (entry.isIntersecting) {
+      startMetricAnimation();
+      observer.disconnect(); // This works completely fine inside the callback here
+    }
+  },
+  { threshold: 0.35 }
+);
 
     observer.observe(metricsElement);
 
