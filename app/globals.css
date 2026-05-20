@@ -615,6 +615,8 @@ textarea {
   height: 100%;
   object-fit: cover;
   display: block;
+  border: 0;
+  pointer-events: none;
 }
 
 .illustration {

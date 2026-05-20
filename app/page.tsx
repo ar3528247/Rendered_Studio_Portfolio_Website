@@ -14,15 +14,15 @@ const shortVideos = [
 
 const heroShowcaseVideos = [
   {
-    src: '/Video_Director.mp4',
+    embedUrl: 'https://streamable.com/e/bxgws8?autoplay=1&muted=1&loop=1&nocontrols=1',
     title: 'Video Director',
   },
   {
-    src: '/bad_video2.mp4',
+    embedUrl: 'https://streamable.com/e/onlag8?autoplay=1&muted=1&loop=1&nocontrols=1',
     title: 'Success Story Edit',
   },
   {
-    src: '/types_of_editing(1).mp4',
+    embedUrl: 'https://streamable.com/e/6o6a9t?autoplay=1&muted=1&loop=1&nocontrols=1',
     title: 'Types of Editing',
   },
 ];
@@ -194,16 +194,14 @@ export default function Home() {
             <div className="hero-video-marquee" aria-label="Featured editing showcase">
               <div className="hero-video-track">
                 {[...heroShowcaseVideos, ...heroShowcaseVideos].map((video, index) => (
-                  <article className="hero-video-card" key={`${video.src}-${index}`}>
-                    <video
+                  <article className="hero-video-card" key={`${video.embedUrl}-${index}`}>
+                    <iframe
                       className="hero-video"
-                      src={video.src}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
-                    />
+                      src={video.embedUrl}
+                      title={video.title}
+                      allow="autoplay; fullscreen; picture-in-picture"
+                      allowFullScreen
+                    ></iframe>
                   </article>
                 ))}
               </div>
